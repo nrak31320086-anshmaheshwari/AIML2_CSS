@@ -1,0 +1,123 @@
+/* Basic Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: #ffffff;
+    color: #111111;
+}
+
+/* Default Desktop Layout */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #222222;
+    color: #ffffff;
+    padding: 0.9rem 1.5rem;
+    position: relative;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.4rem;
+}
+
+.nav-links li a {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9rem;
+}
+
+.nav-links li a:hover {
+    color: #f0c040;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.actions a {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.actions a:hover {
+    color: #f0c040;
+}
+
+.hero {
+    padding: 0.5rem 0.4rem;
+}
+
+.hero h1 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.hero p {
+    font-size: 0.9rem;
+    color: #222222;
+}
+.menu-toggle,
+.hamburger{
+    display:none;
+}
+
+/* Responsive styles for tablet and mobile screens (<=768px) */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+    .hamburger {
+        display: block;
+        font-size: 1.6rem;
+        cursor: pointer;
+        user-select: none;
+        order: 2;
+    }
+
+    .logo {
+        order: 1;
+    }
+
+    .actions {
+        order: 3;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        background-color: #333333;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        padding: 1rem 0;
+        gap: 1rem;
+        order: 4;
+    }
+    .menu-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+}
